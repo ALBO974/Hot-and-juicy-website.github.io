@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hot & Juicy Podcast - Real conversations that get spicy! Join us for culture, lifestyle, and unfiltered discussions.">
+    <meta name="keywords" content="podcast, hot and juicy, culture, lifestyle, Kenyan podcast, unfiltered discussions">
+    <meta name="author" content="Hot & Juicy Podcast">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hotandjuicypodcast.com/">
+    <meta property="og:title" content="Hot & Juicy Podcast">
+    <meta property="og:description" content="Real conversations that get spicy! Join us for culture, lifestyle, and unfiltered discussions.">
+    <meta property="og:image" content="https://hotandjuicypodcast.com/social-preview.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://hotandjuicypodcast.com/">
+    <meta property="twitter:title" content="Hot & Juicy Podcast">
+    <meta property="twitter:description" content="Real conversations that get spicy! Join us for culture, lifestyle, and unfiltered discussions.">
+    <meta property="twitter:image" content="https://hotandjuicypodcast.com/social-preview.jpg">
+    
+    <title>Hot & Juicy Podcast | Real Conversations That Get Spicy!</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- YouTube Platform Script -->
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "PodcastSeries",
+      "name": "Hot & Juicy Podcast",
+      "description": "Real conversations that get spicy! Join us for culture, lifestyle, and unfiltered discussions.",
+      "url": "https://hotandjuicypodcast.com",
+      "image": "https://hotandjuicypodcast.com/logo.jpg",
+      "webFeed": "https://hotandjuicypodcast.com/feed.xml",
+      "author": {
+        "@type": "Organization",
+        "name": "Hot & Juicy Podcast"
+      },
+      "host": [
+        {
+          "@type": "Person",
+          "name": "Mapettco"
+        },
+        {
+          "@type": "Person",
+          "name": "Kabua"
+        },
+        {
+          "@type": "Person",
+          "name": "Keithalfred01"
+        },
+        {
+          "@type": "Person",
+          "name": "Hype_remy"
+        }
+      ]
+    }
+    </script>
+    
+    <style>
+        :root {
+            --primary: #ff3c00;
+            --primary-dark: #d83200;
+            --secondary: #ff7b00;
+            --secondary-dark: #d96600;
+            --dark: #111;
+            --darker: #0a0a0a;
+            --light: #f9f9f9;
+            --lighter: #ffffff;
+            --gray: #777;
+            --accent: #ffdd00;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(17, 17, 17, 0.95);
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 0.7rem 2rem;
+            background: rgba(17, 17, 17, 0.98);
+        }
+        
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            cursor: pointer;
+        }
+        
+        .logo img { 
+            height: 80px; 
+            width: auto; 
+            transition: all 0.5s ease;
+        }
+        
+        .logo:hover img {
+            transform: rotate(10deg) scale(1.05);
+        }
+        
+        header.scrolled .logo img {
+            height: 60px;
+        }
+        
+        .logo h1 {
+            font-family: 'Monoton', cursive;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        nav ul { 
+            list-style: none; 
+            display: flex; 
+            gap: 2rem; 
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover { 
+            color: var(--primary); 
+        }
+        
+        nav ul li a:hover::after { 
+            width: 100%; 
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('hero-image.jpg') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 12rem 1rem 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        /* Floating shapes animation */
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.2;
+            animation: float 15s infinite linear;
+        }
+        
+        .shape--1 {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            top: 20%;
+            left: 10%;
+            animation-duration: 20s;
+        }
+        
+        .shape--2 {
+            width: 100px;
+            height: 100px;
+            background: var(--secondary);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            top: 60%;
+            left: 80%;
+            animation-duration: 25s;
+            animation-delay: -5s;
+        }
+        
+        .shape--3 {
+            width: 120px;
+            height: 120px;
+            background: var(--accent);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            top: 30%;
+            left: 70%;
+            animation-duration: 18s;
+            animation-delay: -10s;
+        }
+        
+        .shape--4 {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            top: 70%;
+            left: 20%;
+            animation-duration: 22s;
+            animation-delay: -7s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, 40px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, 80px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-20px, 40px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h2 { 
+            font-size: 4rem; 
+            margin-bottom: 1.5rem; 
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        
+        .hero p { 
+            font-size: 1.8rem; 
+            margin-bottom: 3rem; 
+            font-weight: 300; 
+            line-height: 1.4;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2.2rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(255, 60, 0, 0.3);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 60, 0, 0.4);
+        }
+        
+        .btn:active { 
+            transform: translateY(0); 
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+            box-shadow: 0 6px 15px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Home Section */
+        .home {
+            padding: 6rem 2rem;
+            background: #fff;
+            text-align: center;
+            position: relative;
+        }
+        
+        .home::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23fff"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .home h2 {
+            font-size: 3.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            color: var(--dark);
+            font-weight: 800;
+        }
+        
+        .home h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        .home p {
+            max-width: 900px;
+            margin: 3rem auto;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat { 
+            text-align: center; 
+            position: relative;
+            padding: 0 2rem;
+        }
+        
+        .stat:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -2.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60%;
+            background: linear-gradient(to bottom, transparent, var(--gray), transparent);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.8rem;
+            line-height: 1;
+        }
+        
+        .stat-label { 
+            font-size: 1.2rem; 
+            color: var(--gray); 
+            font-weight: 500;
+        }
+        
+        /* Skills visualization - adapted for podcast stats */
+        .skills-visualization {
+            max-width: 900px;
+            margin: 4rem auto 0;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .skill-bar {
+            margin-bottom: 2rem;
+        }
+        
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .skill-percentage {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .skill-progress {
+            height: 10px;
+            background: #e9e9e9;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .skill-progress-bar {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 10px;
+            width: 0;
+            transition: width 2s ease-in-out;
+        }
+        
+        /* Episodes Section */
+        .episodes {
+            padding: 6rem 2rem;
+            background: var(--light);
+            position: relative;
+        }
+        
+        .episodes::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23f9f9f9"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .episodes h2 {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 3.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--dark);
+            font-weight: 800;
+        }
+        
+        .episodes h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        .episodes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .episode-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .episode-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .episode-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+            transition: width 0.4s;
+        }
+        
+        .episode-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .episode-card:hover::before {
+            width: 8px;
+        }
+        
+        .video-container, .shorts-container {
+            position: relative;
+            border-radius: 15px 15px 0 0;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .video-container {
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+        }
+        
+        .shorts-container {
+            padding-bottom: 177.78%; /* 9:16 Aspect Ratio for Shorts */
+        }
+        
+        .video-container iframe, .shorts-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .episode-card-content {
+            padding: 1.8rem;
+        }
+        
+        .episode-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        .episode-card a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .episode-card a:hover {
+            color: var(--primary);
+        }
+        
+        .episode-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.2rem;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .episode-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .episode-description {
+            margin-bottom: 1.8rem;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+        
+        .episode-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .watch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 60, 0, 0.3);
+            font-size: 0.95rem;
+        }
+        
+        .watch-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 60, 0, 0.4);
+        }
+        
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.2rem;
+            background: var(--light);
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            background: #eaeaea;
+            transform: translateY(-3px);
+        }
+        
+        .shorts-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff2f5a;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        /* Testimonial Carousel */
+        .testimonials {
+            padding: 6rem 2rem;
+            background: #fff;
+            position: relative;
+        }
+        
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23fff"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .testimonials h2 {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 3.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--dark);
+            font-weight: 800;
+        }
+        
+        .testimonials h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        .testimonial-carousel {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+        
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial {
+            flex: 0 0 100%;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            line-height: 1.7;
+            max-width: 700px;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .carousel-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: #fff;
+            position: relative;
+        }
+        
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23fff"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 3.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--dark);
+            font-weight: 800;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        
+        .about-text p { 
+            margin-bottom: 2rem; 
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+        
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            position: relative;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        
+        .about-image.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .about-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Hosts Section */
+        .hosts {
+            padding: 6rem 2rem;
+            background: var(--light);
+            position: relative;
+        }
+        
+        .hosts::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23f9f9f9"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .hosts h2 {
+            margin-bottom: 4rem;
+            font-size: 3.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--dark);
+            font-weight: 800;
+        }
+        
+        .hosts h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        .host-profiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .host {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .host.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .host:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .host-img { 
+            position: relative; 
+            overflow: hidden; 
+            height: 320px;
+        }
+        
+        .host img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .host:hover img { 
+            transform: scale(1.1); 
+        }
+        
+        .host-info { 
+            padding: 2rem; 
+            text-align: center;
+        }
+        
+        .host h3 { 
+            margin-bottom: 0.8rem; 
+            color: var(--dark); 
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .host-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .host-bio {
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: var(--dark);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .social-links a:hover {
+            background: var(--gradient);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 60, 0, 0.3);
+        }
+        
+        /* Merch Section */
+        .merch {
+            padding: 6rem 2rem;
+            background: #fff;
+            text-align: center;
+            position: relative;
+        }
+        
+        .merch::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23fff"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .merch h2 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--dark);
+            font-weight: 800;
+        }
+        
+        .merch h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        .merch > p {
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            font-size: 1.2rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .merch-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .item {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            width: 100%;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+        
+        .item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .item:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .item-img {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .item:hover img { 
+            transform: scale(1.1); 
+        }
+        
+        .item h3 { 
+            margin-bottom: 1rem; 
+            color: var(--dark); 
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        
+        .item-price {
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 1.8rem;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.3);
+            font-size: 1rem;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: var(--light);
+            text-align: center;
+            position: relative;
+        }
+        
+        .contact::before {
+            content: "";
+            background: url('logo.png') no-repeat center;
+            background-size: 200px;
+            opacity: 0.03;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            position: absolute;
+            z-index: 0;
+        }
+        
+        .contact::after {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23f9f9f9"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .contact h2 {
+            margin-bottom: 1.5rem;
+            font-size: 3.2rem;
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            color: var(--dark);
+            font-weight: 800;
+        }
+        
+        .contact h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        .contact p {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .contact form {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-group { 
+            display: flex; 
+            gap: 1.5rem; 
+        }
+        
+        .contact input, .contact textarea {
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s;
+            flex: 1;
+            background: white;
+        }
+        
+        .contact input:focus, .contact textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 60, 0, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .contact textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+        
+        .contact button {
+            padding: 1.2rem 2rem;
+            border: none;
+            background: var(--gradient);
+            color: white;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 15px rgba(255, 60, 0, 0.3);
+        }
+        
+        .contact button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 60, 0, 0.4);
+        }
+        
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+        
+        .whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.2rem 2rem;
+            background: #25D366;
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        .social-subscribe {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            background: var(--dark);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .social-icons a:hover {
+            background: var(--gradient);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 60, 0, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--darker);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            position: relative;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: left;
+        }
+        
+        .footer-about {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .footer-logo img { 
+            height: 50px; 
+            width: auto; 
+        }
+        
+        .footer-logo h2 {
+            font-family: 'Monoton', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .footer-about p {
+            color: #aaa;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links a:hover { 
+            color: var(--primary); 
+        }
+        
+        .copyright {
+            margin-top: 4rem;
+            color: #777;
+            font-size: 1rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+        }
+        
+        .copyright p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .copyright a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .copyright a:hover {
+            color: var(--primary);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h2 { font-size: 3.5rem; }
+            .about-content { gap: 3rem; }
+        }
+        
+        @media (max-width: 992px) {
+            .hero h2 { font-size: 3rem; }
+            .hero p { font-size: 1.5rem; }
+            .home h2, .episodes h2, .hosts h2, .merch h2, .contact h2, .section-title { font-size: 2.8rem; }
+            .about-content { grid-template-columns: 1fr; }
+            .form-group { flex-direction: column; gap: 2rem; }
+            .stat:not(:last-child)::after { display: none; }
+            .stats { gap: 3rem; }
+            .skills-visualization {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header { padding: 1rem; }
+            .menu-toggle { display: block; }
+            nav {
+                position: fixed;
+                top: 0;
+                right: -300px;
+                width: 300px;
+                height: 100vh;
+                background: var(--dark);
+                transition: right 0.3s ease;
+                z-index: 1000;
+                padding: 6rem 2rem 2rem;
+            }
+            
+            nav.active { 
+                right: 0; 
+                box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .hero { padding: 10rem 1rem 6rem; }
+            .hero h2 { font-size: 2.5rem; }
+            .hero p { font-size: 1.3rem; }
+            .home, .episodes, .hosts, .merch, .contact, .about, .testimonials { padding: 5rem 1rem; }
+            .home h2, .episodes h2, .hosts h2, .merch h2, .contact h2, .section-title { font-size: 2.5rem; }
+            .stat-number { font-size: 3rem; }
+            .episodes-grid { grid-template-columns: 1fr; max-width: 600px; }
+            .social-subscribe { flex-direction: column; gap: 2rem; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-links h3::after { left: 50%; transform: translateX(-50%); }
+            .shape {
+                display: none;
+            }
+            .testimonial-carousel {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero { padding: 8rem 1rem 4rem; }
+            .hero h2 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .btn { padding: 0.9rem 1.8rem; font-size: 1rem; }
+            .home, .episodes, .hosts, .merch, .contact, .about, .testimonials { padding: 4rem 1rem; }
+            .home h2, .episodes h2, .hosts h2, .merch h2, .contact h2, .section-title { font-size: 2.2rem; }
+            .home p, .merch > p, .contact p { font-size: 1.1rem; }
+            .stats { gap: 2rem; }
+            .stat { padding: 0 1rem; }
+            .stat-number { font-size: 2.5rem; }
+            .stat-label { font-size: 1.1rem; }
+            .episode-card-content { padding: 1.5rem; }
+            .episode-card h3 { font-size: 1.4rem; }
+            .episode-meta { flex-direction: column; gap: 0.5rem; }
+            .episode-actions { flex-direction: column; align-items: stretch; }
+            .action-btn { justify-content: center; }
+            .host-profiles, .merch-items { grid-template-columns: 1fr; }
+            .social-icons a { width: 45px; height: 45px; font-size: 1.1rem; }
+            .testimonial-carousel {
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="logo">
+            <img src="New HJ1.jpg" alt="Hot n Juicy Podcast Logo">
+            <h1>Hot & Juicy</h1>
+        </div>
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#home" data-target="home">Home</a></li>
+                <li><a href="#episodes" data-target="episodes">Episodes</a></li>
+                <li><a href="#about" data-target="about">About</a></li>
+                <li><a href="#hosts" data-target="hosts">Hosts</a></li>
+                <li><a href="#merch" data-target="merch">Merch</a></li>
+                <li><a href="#contact" data-target="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <!-- Floating shapes animation -->
+        <div class="floating-shapes">
+            <div class="shape shape--1"></div>
+            <div class="shape shape--2"></div>
+            <div class="shape shape--3"></div>
+            <div class="shape shape--4"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h2>Welcome to Hot & Juicy Podcast</h2>
+            <p>Where real conversations get spicy!</p>
+            <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem;">
+                <a href="#episodes" class="btn"><i class="fas fa-play-circle"></i> Listen Now</a>
+                <a href="https://www.youtube.com/@hotandjuicypodcast?sub_confirmation=1" class="btn btn-outline"><i class="fas fa-bell"></i> Subscribe</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Section -->
+    <section id="home" class="home">
+        <h2>About the Podcast</h2>
+        <p>
+            Hot & Juicy Podcast is your go-to space for real, unfiltered conversations. We dive deep into culture, lifestyle, and the juiciest stories that keep life interesting. Join us every week as we bring the heat with new episodes, fresh perspectives, and plenty of laughs.
+        </p>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Episodes</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Downloads</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Countries</div>
+            </div>
+        </div>
+        
+        <!-- Skills Visualization adapted for podcast stats -->
+        <div class="skills-visualization">
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--dark);">Our Podcast Impact</h3>
+            <div class="skill-bar">
+                <div class="skill-info">
+                    <span class="skill-name">Listener Engagement</span>
+                    <span class="skill-percentage">92%</span>
+                </div>
+                <div class="skill-progress">
+                    <div class="skill-progress-bar" data-width="92%"></div>
+                </div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-info">
+                    <span class="skill-name">Content Quality</span>
+                    <span class="skill-percentage">95%</span>
+                </div>
+                <div class="skill-progress">
+                    <div class="skill-progress-bar" data-width="95%"></div>
+                </div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-info">
+                    <span class="skill-name">Community Growth</span>
+                    <span class="skill-percentage">88%</span>
+                </div>
+                <div class="skill-progress">
+                    <div class="skill-progress-bar" data-width="88%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Episodes Section -->
+    <section id="episodes" class="episodes">
+        <h2>Latest Episodes</h2>
+        
+        <div class="episodes-grid">
+            <!-- Video 1: Regular YouTube -->
+            <div class="episode-card">
+                <div class="video-container">
+                    <iframe
+                        src="https://www.youtube.com/embed/XwJa15YaRyg"
+                        title="Hot & Juicy Podcast Episode 1"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="episode-card-content">
+                    <a href="https://youtu.be/XwJa15YaRyg" target="_blank" rel="noopener noreferrer">
+                        <h3>Episode 1: Our Podcast Story</h3>
+                    </a>
+                    <div class="episode-meta">
+                        <span><i class="fas fa-calendar"></i> May 15, 2023</span>
+                        <span><i class="fas fa-clock"></i> 45 min</span>
+                    </div>
+                    <p class="episode-description">
+                        In this episode,  share what motivated us to start this podcast. 
+                        We discuss our vision for Hot & Juicy and what listeners can expect from future episodes.
+                    </p>
+                    <div class="episode-actions">
+                        <a href="https://youtu.be/XwJa15YaRyg" class="watch-btn" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-youtube"></i> Watch Full Episode
+                        </a>
+                        <a href="https://www.instagram.com/hotandjuicypodcast" class="action-btn">
+                            <i class="fas fa-share-alt"></i> Share
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 2: Shorts -->
+            <div class="episode-card">
+                <div class="shorts-container">
+                    <span class="shorts-badge">SHORTS</span>
+                    <iframe
+                        src="https://www.youtube.com/embed/OhZ_69GkTwA"
+                        title="Hot & Juicy Podcast Shorts"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="episode-card-content">
+                    <a href="https://youtube.com/shorts/OhZ_69GkTwA" target="_blank" rel="noopener noreferrer">
+                        <h3>Quick Bites: Dating in the Modern Age</h3>
+                    </a>
+                    <div class="episode-meta">
+                        <span><i class="fas fa-calendar"></i> May 22, 2023</span>
+                        <span><i class="fas fa-clock"></i> 1 min</span>
+                    </div>
+                    <p class="episode-description">
+                        A quick take from our full episode on modern dating struggles. From ghosting to breadcrumbing, 
+                        we share insights about the wild world of dating today.
+                    </p>
+                    <div class="episode-actions">
+                        <a href="https://youtube.com/shorts/OhZ_69GkTwA" class="watch-btn" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-youtube"></i> Watch Short
+                        </a>
+                        <a href="https://www.instagram.com/hotandjuicypodcast" class="action-btn">
+                            <i class="fas fa-share-alt"></i> Share
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 3: Regular YouTube -->
+            <div class="episode-card">
+                <div class="video-container">
+                    <iframe
+                        src="https://www.youtube.com/embed/TUZMu4uGSoM"
+                        title="Hot & Juicy Podcast Episode 3"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="episode-card-content">
+                    <a href="https://youtu.be/TUZMu4uGSoM" target="_blank" rel="noopener noreferrer">
+                        <h3>Episode 3: Food Controversies & Hot Takes</h3>
+                    </a>
+                    <div class="episode-meta">
+                        <span><i class="fas fa-calendar"></i> May 29, 2023</span>
+                        <span><i class="fas fa-clock"></i> 58 min</span>
+                    </div>
+                    <p class="episode-description">
+                        This week we're spicing things up with a debate on controversial food opinions. 
+                        Pineapple on pizza? Ketchup on steak? We're not holding back on our hot takes!
+                    </p>
+                    <div class="episode-actions">
+                        <a href="https://youtu.be/TUZMu4uGSoM" class="watch-btn" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-youtube"></i> Watch Full Episode
+                        </a>
+                        <a href="https://www.instagram.com/hotandjuicypodcast" class="action-btn">
+                            <i class="fas fa-share-alt"></i> Share
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2>What Our Listeners Say</h2>
+        <div class="testimonial-carousel">
+            <div class="testimonial-track">
+                <div class="testimonial">
+                    <p class="testimonial-text">"Hot & Juicy Podcast brings the perfect blend of humor, insight, and realness. I look forward to every episode and the spicy conversations that make me think differently about everyday topics."</p>
+                    <div class="testimonial-author">Sarah K.</div>
+                    <div class="testimonial-role">Loyal Listener</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"The chemistry between the hosts is incredible! They tackle important cultural topics with both depth and lightness, making complex issues accessible and engaging."</p>
+                    <div class="testimonial-author">Michael T.</div>
+                    <div class="testimonial-role">Podcast Enthusiast</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"I've been following since episode one, and the growth in content quality has been amazing. These conversations spark important discussions among my friends and me."</p>
+                    <div class="testimonial-author">Jamal L.</div>
+                    <div class="testimonial-role">Day One Fan</div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-dots">
+            <div class="carousel-dot active" data-index="0"></div>
+            <div class="carousel-dot" data-index="1"></div>
+            <div class="carousel-dot" data-index="2"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>
+                    Hot & Juicy Podcast is your weekly dose of bold conversations, unfiltered truths, and the juiciest topics you won't hear anywhere else. Our mission is simple: keep it real, keep it spicy, and keep you coming back for more.
+                </p>
+                <p>
+                    Hosted by passionate voices with a knack for storytelling, Hot & Juicy dives into culture, relationships, and the moments that shape us. Whether you're here for the laughs, the drama, or the inspiration, you'll always leave with something fresh.
+                </p>
+                <p>
+                    Since our launch in 2023, we've built a vibrant community of listeners who aren't afraid to engage with life's most interesting questions. We believe in creating a space where everyone feels welcome to join the conversation.
+                </p>
+            </div>
+            <div class="about-image">
+                <img src="h7.jpg" alt="Hot n Juicy Podcast Recording Session">
+            </div>
+        </div>
+    </section>
+
+    <!-- Hosts -->
+    <section id="hosts" class="hosts">
+        <h2>Meet the Hosts</h2>
+        <div class="host-profiles">
+            <div class="host">
+                <div class="host-img">
+                    <img src="h2.jpg" alt="Mapettco - Hot n Juicy Podcast Host">
+                </div>
+                <div class="host-info">
+                    <h3>Mapettco</h3>
+                    <div class="host-role">Storyteller & Cultural Commentator</div>
+                    <p class="host-bio">
+                        Mapettco brings his unique perspective as a Kenyan living abroad. He brings the heat with his sharp wit and uncanny ability to find the juiciest stories. With a background in journalism, he knows how to ask the right questions.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://youtube.com/@mapettcokenya" aria-label="Mapettco's YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/mapettco" aria-label="Mapettco's Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@mapettco" aria-label="Mapettco's TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="host">
+                <div class="host-img">
+                    <img src="h8.jpg" alt="Kabua - Hot n Juicy Podcast Host">
+                </div>
+                <div class="host-info">
+                    <h3>Kabua</h3>
+                    <div class="host-role">Media Expert & Conversation Architect</div>
+                    <p class="host-bio">
+                        With his background in media and storytelling, Kabua keeps the conversations flowing and the energy high. He has a talent for finding the heart of any discussion and making sure every voice is heard.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://x.com/kabsteve" aria-label="Kabua's Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/_kabuah" aria-label="Kabua's Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@_kabua_14" aria-label="Kabua's TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="host">
+                <div class="host-img">
+                    <img src="h4.jpg" alt="Keithalfred01 - Hot n Juicy Podcast Host">
+                </div>
+                <div class="host-info">
+                    <h3>Keithalfred01</h3>
+                    <div class="host-role">Humorist & Cultural Analyst</div>
+                    <p class="host-bio">
+                        Keithalfred01 brings the humor and cultural insights that make our podcast both entertaining and thought-provoking. His ability to find comedy in everyday situations keeps our audience coming back for more.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://x.com/_keith3" aria-label="Keithalfred01's Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/keithalfred01" aria-label="Keithalfred01's Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@kkinoti01" aria-label="Keithalfred01's TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="host">
+                <div class="host-img">
+                    <img src="h5.jpg" alt="Hype_remy - Hot n Juicy Podcast Host">
+                </div>
+                <div class="host-info">
+                    <h3>Hype_remy</h3>
+                    <div class="host-role">Master of Ceremonies & Energy Curator</div>
+                    <p class="host-bio">
+                        🎤 Hype MC | Podcaster. Voice that turns crowds into chaos. Host of Hot & Juicy Podcast. Vibes | Energy | Madness. Hype_remy brings an infectious energy that elevates every conversation.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://x.com/_dustless" aria-label="Hype_remy's Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/hype_remy" aria-label="Hype_remy's Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@hype_remy_" aria-label="Hype_remy's TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Merch -->
+    <section id="merch" class="merch">
+        <h2>Official Merch</h2>
+        <p>Show your love for Hot & Juicy Podcast with our exclusive merchandise! Each item is designed with quality and style in mind.</p>
+        <div class="merch-items">
+            <div class="item">
+                <div class="item-img">
+                    <img src="merc4.jpg" alt="Hot n Juicy T-Shirt - Official Merchandise">
+                </div>
+                <h3>Premium T-Shirt</h3>
+                <div class="item-price">$20.00</div>
+                <a href="https://wa.me/97433955120?text=Hi!%20I'm%20interested%20in%20the%20Hot%20n%20Juicy%20T-Shirt" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+            </div>
+            <div class="item">
+                <div class="item-img">
+                    <img src="merch2.jpg" alt="Hot n Juicy Gift Bag - Official Merchandise">
+                </div>
+                <h3>Gift Bag</h3>
+                <div class="item-price">$5.00</div>
+                <a href="https://wa.me/97433955120?text=Hi!%20I'm%20interested%20in%20the%20Hot%20n%20Juicy%20Gift%20Bag" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+            </div>
+            <div class="item">
+                <div class="item-img">
+                    <img src="merc1.jpg" alt="Hot n Juicy Cap - Official Merchandise">
+                </div>
+                <h3>Signature Cap</h3>
+                <div class="item-price">$10.00</div>
+                <a href="https://wa.me/97433955120?text=Hi!%20I'm%20interested%20in%20the%20Hot%20n%20Juicy%20Cap" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+            </div>
+            <div class="item">
+                <div class="item-img">
+                    <img src="merch1.jpg" alt="Hot n Juicy Hoodie - Official Merchandise">
+                </div>
+                <h3>Premium Hoodie</h3>
+                <div class="item-price">$50.00</div>
+                <a href="https://wa.me/97433955120?text=Hi!%20I'm%20interested%20in%20the%20Hot%20n%20Juicy%20Hoodie" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <p>Have a juicy story to share or want to collaborate? Get in touch with us! We'd love to hear from you.</p>
+        <form onsubmit="sendEmail(event)">
+            <div class="form-group">
+                <input type="text" name="user_name" placeholder="Your Name" required>
+                <input type="email" name="user_email" placeholder="Your Email" required>
+            </div>
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+        <div class="contact-options">
+            <a href="https://wa.me/97433955120" class="whatsapp"><i class="fab fa-whatsapp"></i> Message us on WhatsApp</a>
+        </div>
+        <div class="social-subscribe">
+            <div class="social-icons">
+                <a href="https://open.spotify.com/show/7MQ2UnU6wVB2YBmXF5FgGV" aria-label="Hot n Juicy Spotify"><i class="fab fa-spotify"></i></a>
+                <a href="https://www.tiktok.com/@hotandjuicypodcast" aria-label="Hot n Juicy TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="https://youtube.com/@hotandjuicypodcast" aria-label="Hot n Juicy YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.instagram.com/hotandjuicypodcast" aria-label="Hot n Juicy Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="g-ytsubscribe" data-channelid="UCYOUR_CHANNEL_ID" data-layout="default" data-count="default"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <img src="New HJ1.jpg" alt="Hot n Juicy Podcast Logo">
+                    <h2>Hot & Juicy</h2>
+                </div>
+                <p>The spiciest takes, juiciest stories, and everything in between. Tune in every week for new episodes that challenge perspectives and spark conversations.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home" data-target="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#episodes" data-target="episodes"><i class="fas fa-chevron-right"></i> Episodes</a></li>
+                    <li><a href="#about" data-target="about"><i class="fas fa-chevron-right"></i> About</a></li>
+                    <li><a href="#hosts" data-target="hosts"><i class="fas fa-chevron-right"></i> Hosts</a></li>
+                    <li><a href="#merch" data-target="merch"><i class="fas fa-chevron-right"></i> Merch</a></li>
+                    <li><a href="#contact" data-target="contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li><a href="https://open.spotify.com/show/7MQ2UnU6wVB2YBmXF5FgGV" target="_blank" rel="noopener"><i class="fab fa-spotify"></i> Spotify</a></li>
+                    <li><a href="https://www.tiktok.com/@hotandjuicypodcast" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> TikTok</a></li>
+                    <li><a href="https://www.instagram.com/hotandjuicypodcast" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="https://youtube.com/@hotandjuicypodcast" target="_blank, rel="noopener"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    <li><a href="https://wa.me/97433955120" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 Hot & Juicy Podcast. All Rights Reserved.</p>
+            <p>Email: <a href="mailto:hotandjuicy24@gmail.com">hotandjuicy24@gmail.com</a> | WhatsApp: <a href="https://wa.me/97433955120" target="_blank">+97433955120</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize EmailJS with your actual public key
+        (function(){
+            emailjs.init("aiT9MpsGSQ0LWWZKt"); // Your actual public key
+        })();
+        
+        function sendEmail(e) {
+            e.preventDefault(); // Prevent default form submission
+            
+            // Show loading state
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Send email using your actual service and template IDs
+            emailjs.sendForm('service_7wciv15', 'template_kkoqi15', e.target)
+                .then(() => {
+                    alert('Message sent successfully!');
+                    e.target.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, (error) => {
+                    alert('Failed to send message. Please try again or contact us via WhatsApp.');
+                    console.error('EmailJS Error:', error);
+                    submitBtn.innerHTML = 'Try Again';
+                    submitBtn.disabled = false;
+                });
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+            const header = document.getElementById('header');
+            
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', function() {
+                    mainNav.classList.toggle('active');
+                    menuToggle.innerHTML = mainNav.classList.contains('active') ? 
+                        '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                });
+            }
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            const navLinks = document.querySelectorAll('nav a, .footer-links a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('data-target')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('data-target');
+                        const targetSection = document.getElementById(targetId);
+                        
+                        if (targetSection) {
+                            window.scrollTo({
+                                top: targetSection.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                            
+                            // Close mobile menu if open
+                            if (mainNav.classList.contains('active')) {
+                                mainNav.classList.remove('active');
+                                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                            }
+                        }
+                    }
+                });
+            });
+            
+            // Testimonial carousel functionality
+            const track = document.querySelector('.testimonial-track');
+            const dots = document.querySelectorAll('.carousel-dot');
+            let currentIndex = 0;
+            
+            function moveToSlide(index) {
+                track.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[index].classList.add('active');
+                currentIndex = index;
+            }
+            
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    moveToSlide(parseInt(this.getAttribute('data-index')));
+                });
+            });
+            
+            // Auto-rotate testimonials
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % dots.length;
+                moveToSlide(currentIndex);
+            }, 5000);
+            
+            // Skills progress bars animation
+            const skillBars = document.querySelectorAll('.skill-progress-bar');
+            
+            function animateSkillBars() {
+                skillBars.forEach(bar => {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                });
+            }
+            
+            // Scroll animations with Intersection Observer
+            const animatedElements = document.querySelectorAll('.episode-card, .host, .item, .about-image');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                        observer.unobserve(entry.target);
+                        
+                        // Animate skill bars when skills section is in view
+                        if (entry.target.classList.contains('about-image')) {
+                            animateSkillBars();
+                        }
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Observe skills visualization section
+            const skillsSection = document.querySelector('.skills-visualization');
+            if (skillsSection) {
+                observer.observe(skillsSection);
+            }
+        });
+    </script>
+</body>
+</html>
